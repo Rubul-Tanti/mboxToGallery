@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        IMPORTANT: This app deliberately does NOT request MANAGE_EXTERNAL_STORAGE
+        or any broad filesystem permission. All access to files - including the
+        Mbox app's Android/data directory - goes through the Storage Access
+        Framework (SAF), which requires an explicit, per-directory grant from the
+        user via Intent.ACTION_OPEN_DOCUMENT_TREE. Whether Android actually allows
+        that directory to be picked is entirely up to the OS/manufacturer and can
+        vary by Android version. This app does not, and cannot, bypass that.
+    -->
+
+    <!-- No READ/WRITE_EXTERNAL_STORAGE and no MANAGE_EXTERNAL_STORAGE.
+         SAF grants (persistable Uri permissions) are sufficient and are the
+         only legitimate way to reach another app's Android/data directory. -->
+
+    <!-- Needed only to show a progress notification while WorkManager moves
+         files in the background; required on Android 13+ to post any
+         notification at all. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Needed so WorkManager can run the move as a short-lived foreground
+         service with a visible progress notification for large files. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MboxFileMover"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        tools:targetApi="31">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.MboxFileMover"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>

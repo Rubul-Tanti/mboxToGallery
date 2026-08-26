@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Sample backup rules file; uncomment and customize as needed.
+   See https://developer.android.com/guide/topics/data/autobackup
+   for details. Note: This file is ignored for devices older than API 31.
+-->
+<full-backup-content>
+    <!--
+    Exclude persisted SAF URIs from backup: URI permissions are tied to a
+    specific device/install and restoring them on another device would be
+    meaningless and could confuse the app.
+    -->
+    <exclude domain="sharedpref" path="mbox_prefs.preferences_pb" />
+</full-backup-content>
